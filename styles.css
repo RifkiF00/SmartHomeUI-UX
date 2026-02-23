@@ -1,0 +1,151 @@
+/* Reset default margin, padding, dan box-sizing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Gaya dasar untuk body */
+body {
+    font-family: Arial, sans-serif;
+    color: #000; /* Teks hitam */
+    text-align: center;
+    position: relative;
+    overflow: hidden; /* Menyembunyikan scroll jika video lebih besar */
+}
+
+/* Video Background */
+#bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Pastikan video menutupi seluruh layar */
+    z-index: -1; /* Menempatkan video di bawah konten */
+}
+
+/* Container utama untuk seluruh halaman */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh; /* Full height */
+    padding: 20px;
+    width: 100%;
+    max-width: 100%; /* Membuat konten memenuhi layar */
+    margin-left: auto;
+    margin-right: auto;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0); /* Tidak ada transparansi di latar belakang */
+    transition: background-color 0.3s ease; /* Menambahkan transisi yang halus untuk perubahan background */
+}
+
+/* Judul utama dengan bayangan dan garis hitam di luar teks */
+header h1 {
+    font-size: 3em;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+    color: white; /* Teks putih */
+    padding: 20px; /* Menambahkan ruang di sekitar teks */
+    text-shadow: 
+        3px 3px 0px black, /* Garis hitam di luar teks */
+        -1px -1px 0px black, 
+        1px -1px 0px black, 
+        -1px 1px 0px black, 
+        1px 1px 0px black; /* Membuat garis hitam di sekitar teks */
+    border: 2px solid white; /* Menambahkan garis putih di sekitar teks */
+    transition: text-shadow 0.3s ease; /* Menambahkan transisi efek bayangan yang halus */
+}
+
+/* Tampilan untuk ikon perangkat dengan garis hitam di luar ikon */
+.icons {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 50px;
+    transition: gap 0.3s ease; /* Efek transisi pada jarak antar ikon */
+}
+
+.icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 60px;
+    height: 60px;
+    margin: 10px;
+    transition: transform 0.3s ease; /* Efek transformasi saat ikon disentuh */
+}
+
+.icon:hover {
+    transform: scale(1.1); /* Membesarkan ikon sedikit saat dihover */
+}
+
+.device-icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 10px;
+    filter: brightness(0) invert(1); /* Mengubah ikon menjadi putih untuk kontras */
+    box-shadow: 0 0 5px 2px rgb(0, 0, 0); /* Menambahkan garis hitam di sekitar ikon */
+    transition: filter 0.3s ease, box-shadow 0.3s ease; /* Efek transisi untuk filter dan bayangan */
+}
+
+/* Gaya untuk checkbox terms and conditions */
+.terms {
+    margin-bottom: 50px; /* Menurunkan posisi checkbox */
+    transition: margin-bottom 0.3s ease; /* Efek transisi untuk margin checkbox */
+}
+
+.terms label {
+    color: white; /* Mengubah warna teks menjadi putih */
+}
+
+/* Tombol Submit */
+.submit-btn {
+    background-color: #000000;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2em;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 60px; /* Menurunkan tombol sedikit */
+    transition: background-color 0.3s ease, transform 0.3s ease; /* Efek transisi untuk perubahan warna dan tombol */
+}
+
+.submit-btn:hover {
+    background-color: #1f4bcf;
+    transform: scale(1.05); /* Membesarkan tombol sedikit saat dihover */
+}
+
+/* Media Query untuk membuat layout responsif di perangkat mobile */
+@media (max-width: 600px) {
+    .icons {
+        flex-direction: column;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    .icon {
+        margin: 10px;
+    }
+
+    .device-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .submit-btn {
+        width: 80%;
+    }
+
+    /* Menyesuaikan jarak antar ikon */
+    .icons {
+        gap: 20px; /* Mengurangi jarak antar ikon pada layar kecil */
+    }
+}
+

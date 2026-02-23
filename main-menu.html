@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Main Menu Smart Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
+    .device-icon:hover {
+      transform: scale(1.1);
+      transition: transform 0.3s ease;
+    }
+    #time {
+      font-family: 'Times New Roman', serif;
+    }
+    #date {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 relative">
+  <div class="fixed inset-0 z-[-1] bg-cover bg-center brightness-50 blur-sm" style="background-image: url('mainmenu-bg.jpg');"></div>
+
+  <main class="container mx-auto px-4 py-8">
+    <header class="text-center text-white">
+      <h1 class="text-4xl font-serif uppercase">WELCOME RIFKI</h1>
+      <p class="text-xl mt-2">Quick Actions</p>
+    </header>
+
+    <!-- Date Time -->
+<div class="text-center text-white mt-6 mb-10">
+  <div id="time" class="text-7xl font-semibold mb-2" style="font-family: 'Times New Roman', serif;"></div>
+  <div id="date" class="text-2xl" style="font-family: 'Times New Roman', serif;"></div>
+</div>
+
+
+    <!-- Front Door & Gate -->
+    <section class="flex flex-wrap justify-center gap-6 mt-10">
+      <div class="device bg-white/70 backdrop-blur-md rounded-xl shadow-lg p-6 text-center w-full max-w-xs transition-transform hover:scale-105">
+        <img src="front-door.png" alt="Front Door" class="device-icon w-14 h-14 mx-auto mb-4 cursor-pointer" />
+        <h2 class="text-xl font-semibold">Front Door</h2>
+        <p class="status font-bold">Closed</p>
+        <label class="inline-block mt-2">
+          <input type="checkbox" class="peer hidden" />
+          <span class="slider block w-12 h-6 bg-gray-300 rounded-full relative cursor-pointer after:content-[''] after:absolute after:w-5 after:h-5 after:bg-white after:rounded-full after:top-0.5 after:left-0.5 after:transition-transform peer-checked:bg-blue-500 peer-checked:after:translate-x-6"></span>
+        </label>
+      </div>
+
+      <div class="device bg-white/70 backdrop-blur-md rounded-xl shadow-lg p-6 text-center w-full max-w-xs transition-transform hover:scale-105">
+        <img src="gate.png" alt="Main Gate" class="device-icon w-14 h-14 mx-auto mb-4 cursor-pointer" />
+        <h2 class="text-xl font-semibold">Main Gate</h2>
+        <p class="status font-bold">Closed</p>
+        <label class="inline-block mt-2">
+          <input type="checkbox" class="peer hidden" />
+          <span class="slider block w-12 h-6 bg-gray-300 rounded-full relative cursor-pointer after:content-[''] after:absolute after:w-5 after:h-5 after:bg-white after:rounded-full after:top-0.5 after:left-0.5 after:transition-transform peer-checked:bg-blue-500 peer-checked:after:translate-x-6"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="flex flex-wrap justify-center gap-4 mt-10">
+      <div class="room bg-white/70 backdrop-blur rounded-lg shadow p-4 text-center">
+        <h2 class="text-lg font-semibold">Ruang Tengah</h2>
+        <button class="view-btn mt-2 bg-black text-white px-4 py-2 rounded">View</button>
+      </div>
+      <div class="room bg-white/70 backdrop-blur rounded-lg shadow p-4 text-center">
+        <h2 class="text-lg font-semibold">Kamar Tidur</h2>
+        <button class="view-btn mt-2 bg-black text-white px-4 py-2 rounded">View</button>
+      </div>
+      <div class="room bg-white/70 backdrop-blur rounded-lg shadow p-4 text-center">
+        <h2 class="text-lg font-semibold">Dapur</h2>
+        <button class="view-btn mt-2 bg-black text-white px-4 py-2 rounded">View</button>
+      </div>
+      <div class="room bg-white/70 backdrop-blur rounded-lg shadow p-4 text-center">
+        <h2 class="text-lg font-semibold">Ruang Tamu</h2>
+        <button class="view-btn mt-2 bg-black text-white px-4 py-2 rounded">View</button>
+      </div>
+      <div class="room bg-white/70 backdrop-blur rounded-lg shadow p-4 text-center">
+        <h2 class="text-lg font-semibold">Ruang Makan</h2>
+        <button class="view-btn mt-2 bg-black text-white px-4 py-2 rounded">View</button>
+      </div>
+    </section>
+
+    <section class="devices-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 justify-items-center mt-12"></section>
+
+    <footer class="text-center mt-12">
+      <button class="logout-btn bg-black text-white px-8 py-3 rounded-lg text-lg">LOG OUT</button>
+    </footer>
+  </main>
+
+  <script>
+    const allDevices = {
+      "Ruang Tengah": ["Lampu 1", "Lampu 2", "FAN", "TV", "SUHU", "Kamera"],
+      "Kamar Tidur": ["Lampu", "FAN", "TV", "SUHU", "Sensor", "Kamera"],
+      "Dapur": ["Light", "Kipas", "Sensor", "Kamera", "Suhu", "Smart Plug"],
+      "Ruang Tamu": ["Lampu 1", "Lampu 2", "Sensor", "Suhu", "Kamera", "Kipas"],
+      "Ruang Makan": ["Lampu", "Sensor", "Kamera", "Kipas", "Suhu", "Speaker"]
+    };
+
+    function getIconForDevice(name) {
+      const lower = name.toLowerCase();
+      if (lower.includes("light") || lower.includes("lampu")) return "chandelier (1).png";
+      if (lower.includes("fan") || lower.includes("kipas")) return "fan.png";
+      if (lower.includes("tv")) return "tv.png";
+      if (lower.includes("suhu") || lower.includes("ac")) return "humidity.png";
+      if (lower.includes("sensor")) return "sensor.png";
+      if (lower.includes("cctv") || lower.includes("kamera")) return "cctv.png";
+      if (lower.includes("plug")) return "outlet.png";
+      if (lower.includes("speaker")) return "loud-speaker.png";
+      return "icons/default.png";
+    }
+
+    function renderDevices(room) {
+      const grid = document.querySelector(".devices-grid");
+      grid.innerHTML = "";
+      allDevices[room].forEach(name => {
+        const isTemp = name.toLowerCase().includes("suhu");
+        grid.innerHTML += `
+          <div class="device bg-white/70 backdrop-blur-md rounded-xl shadow-lg p-6 text-center w-full max-w-xs transition-transform hover:scale-105">
+            <img src="${getIconForDevice(name)}" alt="${name}" class="device-icon w-14 h-14 mx-auto mb-4 cursor-pointer" onclick="handleIconClick('${name}')" />
+            <h2 class="text-xl font-semibold">${name}</h2>
+            <p class="status font-bold">OFF</p>
+            ${isTemp ? '<p class="temperature hidden">22°C</p><input class="temp-slider hidden w-full" type="range" min="16" max="30" value="22" oninput="updateTemp(this)" />' : ''}
+            <button class="toggle-btn mt-2 bg-black text-white px-4 py-2 rounded">Turn On</button>
+          </div>`;
+      });
+    }
+
+    function updateTemp(slider) {
+      const temp = slider.closest('.device').querySelector('.temperature');
+      temp.textContent = `${slider.value}°C`;
+    }
+
+    function toggleDevice(button) {
+      const card = button.closest('.device');
+      const status = card.querySelector('.status');
+      const temp = card.querySelector('.temperature');
+      const slider = card.querySelector('.temp-slider');
+      const isOn = status.textContent === 'ON';
+      status.textContent = isOn ? 'OFF' : 'ON';
+      button.textContent = isOn ? 'Turn On' : 'Turn Off';
+      if (temp) temp.classList.toggle('hidden');
+      if (slider) slider.classList.toggle('hidden');
+
+       // ⬇️ Kirim data ke server PHP
+  fetch("log.php", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      nama_perangkat: name,
+      status: isOn ? 'OFF' : 'ON'
+    })
+  });
+
+    }
+
+    function updateDateTime() {
+      const now = new Date();
+      const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      const time = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      const date = now.toLocaleDateString('id-ID', options);
+      document.getElementById('time').textContent = time;
+      document.getElementById('date').textContent = date;
+    }
+
+    function handleIconClick(name) {
+      if (name.toLowerCase().includes("kamera")) {
+        const newWin = window.open("", "_blank");
+        newWin.document.write(`
+          <style>
+            body { margin: 0; background-image: url('mainmenu-bg.jpg'); background-size: cover; background-position: center; font-family: 'Poppins', sans-serif; }
+            .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.8); backdrop-filter: blur(5px); }
+            .camera-icon { position: absolute; top: 20px; left: 20px; width: 150px; }
+            .camera-img { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 1000px; }
+            .back-btn { position: absolute; bottom: 20px; right: 20px; padding: 10px 20px; font-size: 16px; background-color: black; color: white; border: none; border-radius: 8px; cursor: pointer; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: background-color 0.3s; }
+            .back-btn:hover { background-color: #0056b3; }
+          </style>
+          <div class="overlay">
+            <img src="cctv.png" class="camera-icon" />
+            <img src="view.png" class="camera-img" />
+            <button class="back-btn" onclick="window.close()">Back</button>
+          </div>
+        `);
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderDevices("Ruang Tengah");
+      document.querySelectorAll(".room .view-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const room = btn.parentElement.querySelector("h2").textContent;
+          renderDevices(room);
+        });
+      });
+
+      document.addEventListener("click", e => {
+        if (e.target.classList.contains("toggle-btn")) {
+          toggleDevice(e.target);
+        }
+      });
+
+      document.querySelector(".logout-btn")?.addEventListener("click", () => {
+        window.location.href = "index.html";
+      });
+
+      document.querySelectorAll(".device").forEach(card => {
+        card.querySelector("input[type='checkbox']")?.addEventListener("change", () => {
+          const status = card.querySelector(".status");
+          const checked = card.querySelector("input").checked;
+          status.textContent = checked ? "Open" : "Closed";
+        });
+      });
+
+      updateDateTime();
+      setInterval(updateDateTime, 60000); // update tiap menit
+    });
+  </script>
+</body>
+</html>

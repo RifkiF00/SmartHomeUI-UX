@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Controller</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Video Background -->
+    <video id="bg-video" autoplay loop muted playsinline>
+        <source src="background.mp4" type="video/mp4">
+        <source src="background.webm" type="video/webm">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Form Pengaturan Awal -->
+    <div id="initial-screen" class="container">
+        <header>
+            <h1>SMART HOME</h1>
+        </header>
+
+        <!-- Ikon Perangkat -->
+        <div class="icons">
+            <div class="icon">
+                <img src="lamp.png" alt="Lampu" class="device-icon">
+            </div>
+            <div class="icon">
+                <img src="door.png" alt="Pintu" class="device-icon">
+            </div>
+            <div class="icon">
+                <img src="fan.png" alt="Kipas" class="device-icon">
+            </div>
+            <div class="icon">
+                <img src="wifi.png" alt="WiFi" class="device-icon">
+            </div>
+        </div>
+
+        <!-- Terms & Conditions -->
+        <div class="terms">
+            <input type="checkbox" id="terms">
+            <label for="terms">Please accept the terms & conditions</label>
+        </div>
+
+        <!-- Tombol Submit -->
+        <footer>
+            <button class="submit-btn" onclick="submitForm()">Submit</button>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk mengarahkan ke Main Menu setelah submit
+        function submitForm() {
+            var termsChecked = document.getElementById("terms").checked;
+            if (!termsChecked) {
+                alert("You must accept the terms and conditions.");
+            } else {
+                // Mengarahkan ke main-menu.html
+                window.location.href = "main-menu.html"; // Arahkan ke halaman Main Menu
+            }
+        }
+    </script>
+</body>
+</html>
+
